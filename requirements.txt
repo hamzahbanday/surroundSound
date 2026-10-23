@@ -1,0 +1,12 @@
+numpy
+pandas
+librosa
+soundfile
+pydub
+torch
+torchvision
+open-clip-torch
+scikit-learn
+streamlit
+Pillow
+pytest
