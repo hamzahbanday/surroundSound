@@ -1,3 +1,4 @@
+
 def recommend_songs(visual_profile):
     """
     Generate music recommendations based on a visual profile.
@@ -11,7 +12,7 @@ def recommend_songs(visual_profile):
     """
     # Placeholder output until implemented.
     
-  recommendations = [
+    recommendations = [
         {
             "track_id": 1,
             "title": "Example Song",
@@ -19,5 +20,5 @@ def recommend_songs(visual_profile):
             "similarity_score": 0.92
         }
     ]
-
+    
     return recommendations
