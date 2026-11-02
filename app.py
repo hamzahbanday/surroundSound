@@ -1,4 +1,3 @@
-"""Streamlit application for SurroundSound."""
 
 import streamlit as st
 
