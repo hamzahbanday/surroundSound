@@ -1,5 +1,6 @@
 import os
 import librosa
+import numpy as np
 
 AUDIO_DIR = os.path.join("data", "audio")
 
@@ -20,4 +21,15 @@ def load_audio(file_path):
     except Exception as e:
         print(f"Could not load {file_path}: {e}")
         return None, None
+    
+    
+def extract_tempo(y, sr):
+    tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
+    return float(np.atleast_1d(tempo)[0])
+
+
+def extract_rms(y):
+    rms = librosa.feature.rms(y=y)
+    avg_rms = np.mean(rms)
+    return float(avg_rms)
     
