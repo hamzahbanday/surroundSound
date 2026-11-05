@@ -1,6 +1,8 @@
 import os
 import librosa
 import numpy as np
+import sqlite3
+from pathlib import Path
 
 AUDIO_DIR = os.path.join("data", "audio")
 
@@ -38,3 +40,40 @@ def extract_spectral_centroid(y, sr):
     centroid = librosa.feature.spectral_centroid(y=y, sr=sr)
     avg_centroid = np.mean(centroid)
     return float(avg_centroid)
+
+
+def save_features_to_db():
+    conn = sqlite3.connect("surroundsound.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS tracks (
+            filename TEXT PRIMARY KEY,
+            tempo REAL,
+            rms_energy REAL,
+            spectral_centroid REAL
+        )
+    """)
+
+    audio_files = list(Path(AUDIO_DIR).glob("*.mp3"))
+
+    for file in audio_files:
+        y, sr = load_audio(str(file))
+
+        if y is None:
+            continue
+
+        tempo = extract_tempo(y, sr)
+        rms = extract_rms(y)
+        centroid = extract_spectral_centroid(y, sr)
+
+        cursor.execute("""
+            INSERT OR REPLACE INTO tracks
+            (filename, tempo, rms_energy, spectral_centroid)
+            VALUES (?, ?, ?, ?)
+        """, (file.name, tempo, rms, centroid))
+
+        print("Saved:", file.name)
+
+    conn.commit()
+    conn.close()
