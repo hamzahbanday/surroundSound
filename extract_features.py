@@ -2,6 +2,7 @@ import os
 import librosa
 import numpy as np
 import sqlite3
+import json
 from pathlib import Path
 
 AUDIO_DIR = os.path.join("data", "audio")
@@ -51,9 +52,17 @@ def save_features_to_db():
             filename TEXT PRIMARY KEY,
             tempo REAL,
             rms_energy REAL,
-            spectral_centroid REAL
+            spectral_centroid REAL,
+            chroma TEXT
         )
     """)
+
+    # Add chroma column if the database already exists
+    cursor.execute("PRAGMA table_info(tracks)")
+    columns = [row[1] for row in cursor.fetchall()]
+
+    if "chroma" not in columns:
+        cursor.execute("ALTER TABLE tracks ADD COLUMN chroma TEXT")
 
     audio_files = list(Path(AUDIO_DIR).glob("*.mp3"))
 
@@ -66,14 +75,21 @@ def save_features_to_db():
         tempo = extract_tempo(y, sr)
         rms = extract_rms(y)
         centroid = extract_spectral_centroid(y, sr)
+        chroma = extract_chroma(y, sr)
 
         cursor.execute("""
             INSERT OR REPLACE INTO tracks
-            (filename, tempo, rms_energy, spectral_centroid)
-            VALUES (?, ?, ?, ?)
-        """, (file.name, tempo, rms, centroid))
+            (filename, tempo, rms_energy, spectral_centroid, chroma)
+            VALUES (?, ?, ?, ?, ?)
+        """, (file.name, tempo, rms, centroid, json.dumps(chroma)))
 
         print("Saved:", file.name)
 
     conn.commit()
-    conn.close()
+    conn.close() 
+    
+    
+def extract_chroma(y, sr):
+    chroma = librosa.feature.chroma_stft(y=y, sr=sr)
+    avg_chroma = np.mean(chroma, axis=1)
+    return avg_chroma.tolist()
