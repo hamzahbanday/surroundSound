@@ -33,3 +33,8 @@ def extract_rms(y):
     avg_rms = np.mean(rms)
     return float(avg_rms)
     
+    
+def extract_spectral_centroid(y, sr):
+    centroid = librosa.feature.spectral_centroid(y=y, sr=sr)
+    avg_centroid = np.mean(centroid)
+    return float(avg_centroid)
