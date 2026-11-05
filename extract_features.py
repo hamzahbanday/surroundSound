@@ -4,6 +4,7 @@ import numpy as np
 import sqlite3
 import json
 from pathlib import Path
+import math
 
 AUDIO_DIR = os.path.join("data", "audio")
 
@@ -93,3 +94,52 @@ def extract_chroma(y, sr):
     chroma = librosa.feature.chroma_stft(y=y, sr=sr)
     avg_chroma = np.mean(chroma, axis=1)
     return avg_chroma.tolist()
+
+
+def normalize_features():
+    conn = sqlite3.connect("surroundsound.db")
+    cursor = conn.cursor()
+
+    features = ["tempo", "rms_energy", "spectral_centroid"]
+
+    cursor.execute("PRAGMA table_info(tracks)")
+    columns = [row[1] for row in cursor.fetchall()]
+
+    for feature in features:
+        new_column = feature + "_norm"
+
+        if new_column not in columns:
+            cursor.execute(f"ALTER TABLE tracks ADD COLUMN {new_column} REAL")
+
+    for feature in features:
+        cursor.execute(f"SELECT {feature} FROM tracks")
+        values = [
+            row[0] for row in cursor.fetchall()
+            if row[0] is not None and math.isfinite(row[0])
+        ]
+
+        if not values:
+            minimum = maximum = 0
+        else:
+            minimum = min(values)
+            maximum = max(values)
+
+        cursor.execute(f"SELECT filename, {feature} FROM tracks")
+        rows = cursor.fetchall()
+
+        for filename, value in rows:
+            if value is None or not math.isfinite(value):
+                normalized = 0.5
+            elif maximum == minimum:
+                normalized = 0.5
+            else:
+                normalized = (value - minimum) / (maximum - minimum)
+
+            cursor.execute(
+                f"UPDATE tracks SET {feature}_norm = ? WHERE filename = ?",
+                (normalized, filename)
+            )
+
+    conn.commit()
+    conn.close()
+    print("Feature normalization complete")
