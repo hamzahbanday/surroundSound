@@ -1,4 +1,3 @@
-
 import streamlit as st
 
 import ui_helpers as ui
@@ -36,8 +35,17 @@ use_demo = st.sidebar.checkbox(
 )
 
 if uploaded_image is not None:
+    # PI1: display the uploaded photo
     st.image(uploaded_image, caption="Your uploaded photograph", use_container_width=True,)
-    st.info("Image analysis and music recommendations are coming soon.")
+    
+    # PI2: image analysis -> recommendation (format documented in docs/io_format.md)
+    try:
+        with st.spinner("Analyzing your photo..."):
+            visual_profile = analyze_image(uploaded_image)
+            uploaded_image.seek(0)
+    except Exception as e:
+        st.error(f"Image analysis failed: {e}")
+        st.stop()
 
 # Step 1: Analyze the uploaded image
     visual_profile = analyze_image(uploaded_image)
