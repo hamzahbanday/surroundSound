@@ -1,17 +1,38 @@
 
 import streamlit as st
 
+import ui_helpers as ui
 from image_analysis.analyzer import analyze_image
 from recommendation.recommender import recommend_songs
 
+DEFAULT_LIMIT = 3  # playlist length (user control comes with PI5)
+
+PROFILE_LABELS = {
+    "brightness": ("Brightness", "How bright vs. dim the scene looks"),
+    "warmth": ("Warmth", "How warm (golden/red) vs. cool (blue/grey) the colours are"),
+    "valence": ("Valence", "Mood from sad (0) to happy (1)"),
+    "arousal": ("Arousal", "Energy from calm (0) to energetic (1)"),
+}
+
 st.set_page_config(page_title="SurroundSound", page_icon="🎵")
 
+@st.cache_data
+def get_tracks():
+    return ui.load_tracks()
+    
 st.title("SurroundSound")
-st.write("Discover music inspired by your surroundings.")
+st.write("There's music all around you.")
 
 uploaded_image = st.file_uploader(
-    "Upload a photograph of your surroundings",
+    "Upload a photograph of your surroundings and get a song in return",
     type=["jpg", "jpeg", "png"],
+)
+
+use_demo = st.sidebar.checkbox(
+    "Use demo recommender (temporary)",
+    value=True,
+    help="Uses a simple stand-in ranking until the real recommender is implemented. "
+         "Untick to call recommend_songs() directly.",
 )
 
 if uploaded_image is not None:
