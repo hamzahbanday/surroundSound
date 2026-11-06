@@ -36,8 +36,8 @@ use_demo = st.sidebar.checkbox(
 
 if uploaded_image is not None:
     # PI1: display the uploaded photo
-    st.image(uploaded_image, caption="Your uploaded photograph", use_container_width=True,)
-    
+    st.image(uploaded_image, caption="Your uploaded photograph", use_container_width=True)
+
     # PI2: image analysis -> recommendation (format documented in docs/io_format.md)
     try:
         with st.spinner("Analyzing your photo..."):
@@ -47,15 +47,15 @@ if uploaded_image is not None:
         st.error(f"Image analysis failed: {e}")
         st.stop()
 
-# PI4: visual profile
+    # PI4: visual profile
     st.subheader("Visual Profile")
     st.caption("Scores from 0 to 1 describing your photo.")
     for key, (label, help_text) in PROFILE_LABELS.items():
         value = float(visual_profile.get(key, 0))
         st.progress(min(max(value, 0.0), 1.0), text=f"{label}: {value:.2f}")
         st.caption(help_text)
-        
-try:
+
+    try:
         tracks = get_tracks()
         if use_demo:
             results = ui.demo_recommend(visual_profile, tracks, DEFAULT_LIMIT)
