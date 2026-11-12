@@ -29,7 +29,7 @@ uploaded_image = st.file_uploader(
 
 use_demo = st.sidebar.checkbox(
     "Use demo recommender (temporary)",
-    value=True,
+    value=False,
     help="Uses a simple stand-in ranking until the real recommender is implemented. "
          "Untick to call recommend_songs() directly.",
 )
