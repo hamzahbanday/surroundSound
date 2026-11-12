@@ -1,27 +1,54 @@
+import math
+from ui_helpers import load_tracks
 
-def recommend_songs(visual_profile):
-    """
-    Generate music recommendations based on a visual profile.
+def recommend_songs(visual_profile, n=5):
+    target = visual_to_audio(visual_profile)
 
-    Parameters:
-        visual_profile (dict): Numerical characteristics
-        returned by the image-analysis module.
+    weights = {
+        "tempo_norm": 0.4,
+        "rms_energy_norm": 0.4,
+        "spectral_centroid_norm": 0.2
+    }
 
-    Returns:
-        list: Recommended songs.
-    """
-    
-    
-    recommendations = [
-        {
-            "track_id": 1,
-            "title": "Example Song",
-            "artist": "Example Artist",
-            "similarity_score": 0.92
-        }
-    ]
-    
-    return recommendations
+    tracks = load_tracks()
+    results = []
+
+    for track_id, track in tracks.items():
+        try:
+            distance = 0
+
+            for feature, weight in weights.items():
+                difference = float(track[feature]) - target[feature]
+                distance += weight * (difference ** 2)
+
+            distance = math.sqrt(distance)
+
+        except (TypeError, ValueError, KeyError):
+            continue
+
+        if not math.isfinite(distance):
+            continue
+
+        similarity = 1 / (1 + distance)
+
+        results.append({
+            "track_id": int(track_id),
+            "title": track["title"],
+            "artist": track["artist"],
+            "similarity_score": similarity
+        })
+
+    results.sort(
+        key=lambda song: song["similarity_score"],
+        reverse=True
+    )
+
+    top_songs = results[:n]
+
+    for song in top_songs:
+        song["similarity_score"] = round(song["similarity_score"], 3)
+
+    return top_songs
 
 
 
