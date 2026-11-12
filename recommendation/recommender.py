@@ -10,7 +10,7 @@ def recommend_songs(visual_profile):
     Returns:
         list: Recommended songs.
     """
-    # Placeholder output until implemented.
+    
     
     recommendations = [
         {
@@ -22,3 +22,27 @@ def recommend_songs(visual_profile):
     ]
     
     return recommendations
+
+
+
+
+def visual_to_audio(visual_profile):
+    brightness = visual_profile["brightness"]
+    warmth = visual_profile["warmth"]
+    valence = visual_profile["valence"]
+    arousal = visual_profile["arousal"]
+
+    tempo_norm = 0.75 * arousal + 0.25 * valence
+    rms_energy_norm = 0.70 * arousal + 0.30 * brightness
+
+    spectral_centroid_norm = (
+        0.50 * brightness
+        + 0.30 * (1 - warmth)
+        + 0.20 * arousal
+    )
+
+    return {
+        "tempo_norm": tempo_norm,
+        "rms_energy_norm": rms_energy_norm,
+        "spectral_centroid_norm": spectral_centroid_norm
+    }
