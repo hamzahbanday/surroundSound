@@ -30,3 +30,21 @@ def baseline_recommend(visual_profile, n=5):
     )
 
     return results[:n]
+
+
+def random_recommend(n=5, seed=42):
+    import random
+
+    tracks = load_tracks()
+
+    results = [
+        {
+            "track_id": int(track_id),
+            "title": track["title"],
+            "artist": track["artist"]
+        }
+        for track_id, track in tracks.items()
+    ]
+
+    random.Random(seed).shuffle(results)
+    return results[:n]
