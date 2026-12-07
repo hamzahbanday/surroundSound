@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import math
 
-AUDIO_DIR = os.path.join("data", "audio")
+BASE_DIR = Path(__file__).parent
+AUDIO_DIR = BASE_DIR / "data" / "audio"
+DB_PATH = BASE_DIR / "surroundsound.db"
 
 
 def load_audio(file_path):
@@ -45,7 +47,7 @@ def extract_spectral_centroid(y, sr):
 
 
 def save_features_to_db():
-    conn = sqlite3.connect("surroundsound.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -97,7 +99,7 @@ def extract_chroma(y, sr):
 
 
 def normalize_features():
-    conn = sqlite3.connect("surroundsound.db")
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
 
     features = ["tempo", "rms_energy", "spectral_centroid"]
@@ -143,3 +145,7 @@ def normalize_features():
     conn.commit()
     conn.close()
     print("Feature normalization complete")
+
+    if __name__ == "__main__":
+        save_features_to_db()
+        normalize_features()

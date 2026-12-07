@@ -4,7 +4,7 @@ import ui_helpers as ui
 from image_analysis.analyzer import analyze_image
 from recommendation.recommender import recommend_songs
 
-DEFAULT_LIMIT = 3  # playlist length (user control comes with PI5)
+DEFAULT_LIMIT = 5  # playlist length (user control comes with PI5)
 
 PROFILE_LABELS = {
     "brightness": ("Brightness", "How bright vs. dim the scene looks"),
