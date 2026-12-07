@@ -1,7 +1,7 @@
 # Music Attribution for SurroundSound
 SurroundSound is a university prototype developed for academic demonstration and non-commercial research.
 
-The following seven tracks have been selected for the project's initial music collection.
+The following tracks have been selected for the project's music collection.
 
 All tracks remain the property of their respective creators and are subject to their individual Creative Commons licences.
 
