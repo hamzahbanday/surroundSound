@@ -146,6 +146,6 @@ def normalize_features():
     conn.close()
     print("Feature normalization complete")
 
-    if __name__ == "__main__":
-        save_features_to_db()
-        normalize_features()
+if __name__ == "__main__":
+    save_features_to_db()
+    normalize_features()
