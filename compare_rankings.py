@@ -6,6 +6,8 @@ from image_analysis.analyzer import analyze_image
 from recommendation.baseline import baseline_recommend
 from recommendation.recommender import recommend_songs
 
+from ui_helpers import load_tracks
+N = len(load_tracks())
 
 def make_image(color):
     image = Image.new("RGB", (224, 224), color)
@@ -18,10 +20,10 @@ def make_image(color):
 
 
 def compare_methods(profile, name):
-    baseline = baseline_recommend(profile, n=7)
-    combined = recommend_songs(profile, n=7)
-
-    assert len(baseline) == len(combined) == 7
+    baseline = baseline_recommend(profile, n=N)
+    combined = recommend_songs(profile, n=N)
+    
+    assert len(baseline) == len(combined) == N
 
     baseline_ids = [song["track_id"] for song in baseline]
     combined_ids = [song["track_id"] for song in combined]
