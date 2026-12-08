@@ -139,3 +139,93 @@ All tracks remain the property of their respective creators and are subject to t
 - Artist: Dr Sparkles
 - Source: https://freemusicarchive.org/music/Dr_Sparkles/skip-winkley-the-true-blue-screwballs/how-to-write-an-80s-sitcom/
 - Licence: CC BY-NC-SA 4.0
+
+## 28. Take Me Higher
+- Artist: Jahzzar
+- Source: https://freemusicarchive.org/music/Jahzzar/Tumbling_Dishes_Like_Old-Mans_Wishes/Take_Me_Higher_1626/
+- Licence: CC BY-SA 4.0
+ 
+## 29. Under the Color Cave
+- Artist: Noveller
+- Source: https://freemusicarchive.org/music/Noveller/Live__ISSUE_1142010/Under_the_Color_Cave/
+- Licence: CC BY-NC-SA 3.0 US
+ 
+## 30. Le petit jardin (with Les Gauchers Orchestra)
+- Artist: Lee Maddeford
+- Source: https://freemusicarchive.org/music/Lee_Maddeford/Instrumentals_1/09_-_lee_maddeford_les_gauchers_orchestra_-_le_petit_jardin/
+- Licence: CC BY-NC-SA 3.0
+ 
+## 31. Starling
+- Artist: Podington Bear
+- Source: https://freemusicarchive.org/music/Podington_Bear/Solo_Instruments/Starling/
+- Licence: CC BY-NC 3.0
+ 
+## 32. Shackles
+- Artist: Mentz
+- Source: https://freemusicarchive.org/music/Mentz/Re-Locate_EP/04_mentz_shackles/
+- Licence: CC BY-NC-SA 3.0 US
+ 
+## 33. SOLO ACOUSTIC GUITAR
+- Artist: Jason Shaw
+- Source: https://freemusicarchive.org/music/Jason_Shaw/Audionautix_Acoustic/SOLO_ACOUSTIC_GUITAR_3-11/
+- Licence: CC BY 3.0 US
+ 
+## 34. Window #3
+- Artist: Two Bicycles
+- Source: https://freemusicarchive.org/music/Two_Bicycles/Beko_Crash_Symbols_1/07_Window_3/
+- Licence: CC BY-NC 3.0 US
+ 
+## 35. Deep Sky Blue
+- Artist: Graphiqs Groove
+- Source: https://freemusicarchive.org/music/Graphiqs_Groove/Graphiqs_Groove_2009/09_-_deepskyblue/
+- Licence: CC BY-NC-SA 3.0 US
+ 
+## 36. A Stranger's Map of Texas
+- Artist: Michael Chapman & The Woodpiles
+- Source: https://freemusicarchive.org/music/Michael_Chapman__The_Woodpiles/NATCH_7/03_A_Strangers_Map_of_Texas/
+- Licence: CC BY-NC 3.0
+ 
+## 37. The Beach! The Beach!
+- Artist: Holy Coast
+- Source: https://freemusicarchive.org/music/Holy_Coast/Self_Titled_1375/The_Beach_The_Beach/
+- Licence: CC BY-NC-SA 3.0 US
+ 
+## 38. Little Star
+- Artist: Manuele Atzeni
+- Source: https://freemusicarchive.org/music/Manuele_Atzeni/The_Miyazaki_Tour_EP/Little_Star/
+- Licence: CC BY-NC-SA 3.0
+ 
+## 39. Chantiers Navals 412
+- Artist: LJ Kruzer
+- Source: https://freemusicarchive.org/music/LJ_Kruzer/Dance_Audit_Hour/Chantiers_Navals_412/
+- Licence: CC BY-NC-SA 3.0
+ 
+## 40. E-Love
+- Artist: The Upsidedown
+- Source: https://freemusicarchive.org/music/The_Upsidedown/Dead_Bees_records_label_sampler_11/21-E-Loveflac/
+- Licence: CC BY-NC-SA 3.0 US
+ 
+## 41. Spring Mvt 1 Allegro
+- Artist: John Harrison with the Wichita State University Chamber Players
+- Source: https://freemusicarchive.org/music/John_Harrison_with_the_Wichita_State_University_Chamber_Players/The_Four_Seasons_Vivaldi/01_-_Vivaldi_Spring_mvt_1_Allegro_-_John_Harrison_violin/
+- Licence: CC BY-SA 3.0
+ 
+## 42. Silent Solstice
+- Artist: L'Esprit d'Sfign
+- Source: https://freemusicarchive.org/music/lesprit-dsfign/silent-solstice/silent-solstice/
+- Licence: CC BY 4.0
+ 
+## 43. Still Balling
+- Artist: Tricky Diesel
+- Source: https://freemusicarchive.org/music/Tricky_Diesel/Give_Me_a_Beat/Still_Balling/
+- Licence: CC BY 3.0
+ 
+## 44. The Eight
+- Artist: Cooper-Moore & Assif Tsahar
+- Source: https://freemusicarchive.org/music/Cooper-Moore__Assif_Tsahar/tells_untold/01_The_Eight/
+- Licence: CC BY-NC-ND 3.0
+ 
+## 45. Cinematic Dubstep Music
+- Artist: AudioDollar
+- Source: https://freemusicarchive.org/music/audiodollar/cinematic-music-1/cinematic-dubstep-music/
+- Licence: CC BY 4.0
