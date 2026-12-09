@@ -4,6 +4,9 @@ from PIL import Image
 from image_analysis.analyzer import analyze_image
 from recommendation.baseline import baseline_recommend, random_recommend
 from recommendation.recommender import recommend_songs
+from ui_helpers import load_tracks
+
+N = len(load_tracks())
 
 
 def make_image(color):
@@ -17,11 +20,11 @@ def make_image(color):
 
 
 def compare_methods(profile, name):
-    baseline = baseline_recommend(profile, n=7)
-    combined = recommend_songs(profile, n=7)
-    random_results = random_recommend(n=7)
+    baseline = baseline_recommend(profile, n=N)
+    combined = recommend_songs(profile, n=N)
+    random_results = random_recommend(n=N)
 
-    assert len(baseline) == len(combined) == len(random_results) == 7
+    assert len(baseline) == len(combined) == len(random_results) == N
 
     baseline_ids = [song["track_id"] for song in baseline]
     combined_ids = [song["track_id"] for song in combined]

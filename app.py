@@ -4,7 +4,7 @@ import ui_helpers as ui
 from image_analysis.analyzer import analyze_image
 from recommendation.recommender import recommend_songs
 
-DEFAULT_LIMIT = 3  # playlist length (user control comes with PI5)
+MIN_SONGS, MAX_SONGS, DEFAULT_SONGS = 1, 5, 3  # playlist length range (slider)
 
 PROFILE_LABELS = {
     "brightness": ("Brightness", "How bright vs. dim the scene looks"),
@@ -13,30 +13,44 @@ PROFILE_LABELS = {
     "arousal": ("Arousal", "Energy from calm (0) to energetic (1)"),
 }
 
+LEFT_KEYS = ["brightness", "warmth"]
+RIGHT_KEYS = ["valence", "arousal"]
+
 st.set_page_config(page_title="SurroundSound", page_icon="🎵")
 
 @st.cache_data
 def get_tracks():
     return ui.load_tracks()
-    
-st.title("SurroundSound")
-st.write("There's music all around you.")
+
+def profile_meter(visual_profile, key):
+    """One visual-profile score: label with a (?) tooltip, then a bar."""
+    label, help_text = PROFILE_LABELS[key]
+    value = float(visual_profile.get(key, 0))
+    st.markdown(f"**{label}**", help=help_text)
+    st.progress(min(max(value, 0.0), 1.0), text=f"{value:.2f}")
+
+st.title("SurroundSound", text_alignment="center")
+st.write("There's music all around you. Create a custom soundtrack for your own life, one photo at a time...")
 
 uploaded_image = st.file_uploader(
-    "Upload a photograph of your surroundings and get a song in return",
+    "Upload a photograph to begin.",
     type=["jpg", "jpeg", "png"],
 )
 
-use_demo = st.sidebar.checkbox(
-    "Use demo recommender (temporary)",
-    value=False,
-    help="Uses a simple stand-in ranking until the real recommender is implemented. "
-         "Untick to call recommend_songs() directly.",
+num_songs = st.slider(
+    "How many songs do you want?",
+    min_value=MIN_SONGS,
+    max_value=MAX_SONGS,
+    value=DEFAULT_SONGS,
 )
 
 if uploaded_image is not None:
-    # PI1: display the uploaded photo
-    st.image(uploaded_image, caption="Your uploaded photograph", use_container_width=True)
+    # Photo in the middle, visual profile split two-and-two on either side
+    left_col, mid_col, right_col = st.columns([1, 2, 1], vertical_alignment="center")
+
+    with mid_col:
+        # PI1: display the uploaded photo
+        st.image(uploaded_image, caption="Your uploaded photograph", use_container_width=True)
 
     # PI2: image analysis -> recommendation (format documented in docs/io_format.md)
     try:
@@ -47,20 +61,17 @@ if uploaded_image is not None:
         st.error(f"Image analysis failed: {e}")
         st.stop()
 
-    # PI4: visual profile
-    st.subheader("Visual Profile")
-    st.caption("Scores from 0 to 1 describing your photo.")
-    for key, (label, help_text) in PROFILE_LABELS.items():
-        value = float(visual_profile.get(key, 0))
-        st.progress(min(max(value, 0.0), 1.0), text=f"{label}: {value:.2f}")
-        st.caption(help_text)
+    # PI4: visual profile (compact, either side of the photo)
+    with left_col:
+        for key in LEFT_KEYS:
+            profile_meter(visual_profile, key)
+    with right_col:
+        for key in RIGHT_KEYS:
+            profile_meter(visual_profile, key)
 
     try:
         tracks = get_tracks()
-        if use_demo:
-            results = ui.demo_recommend(visual_profile, tracks, DEFAULT_LIMIT)
-        else:
-            results = recommend_songs(visual_profile)[:DEFAULT_LIMIT]
+        results = recommend_songs(visual_profile, n=num_songs)
     except Exception as e:
         st.error(f"Could not generate recommendations: {e}")
         st.stop()

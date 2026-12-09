@@ -5,6 +5,7 @@ soundfile
 pydub
 torch
 torchvision
+transformers
 open-clip-torch
 scikit-learn
 streamlit
