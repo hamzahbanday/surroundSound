@@ -102,8 +102,7 @@ def test_noor_obj1_and_obj2_integration():
         assert isinstance(exp, str) and len(exp) > 15, "Explanation missing or too short"
 
     print("[PASS] Noor Obj 1 (PI1-PI4) & Obj 2 (PI1-PI3): Join, enrichment & explanations")
-    if missing_audio:
-        print(f"[WARN] Audio file path mismatch on disk: {missing_audio}")
+    assert not missing_audio, f"Audio metadata paths do not exist on disk: {missing_audio}"
 
 
 if __name__ == "__main__":
