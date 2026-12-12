@@ -1,4 +1,4 @@
-participant,scene_id,rating for first recommendation,rating for second recommendation,rating for third recommendation,
+participant,scene_id,rating for first recommendation,rating for second recommendation,rating for third recommendation
 P1,01,2,2,4
 P1,02,
 P1,03,
