@@ -1,4 +1,4 @@
-cene_id,file,description,expected_mood,song_title,app_bpm,reference_bpm
+scene_id,file,description,expected_mood,song_title,app_bpm,reference_bpm
 01,01.jpg,beach,bright / calm / happy,,,
 02,02.jpg,city buildings,neutral / energetic / happy,,,
 03,03.jpg,festival,bright / energetic / happy,,,
