@@ -13,38 +13,35 @@ DB_PATH = BASE_DIR / "surroundsound.db"
 
 def load_audio(file_path):
     try:
-        y, sr = librosa.load(
-            file_path,
-            sr=22050,
-            duration=30
-        )
+        #y is the waveform (an array of amplitudes) and sr is samples per second.
+        y, sr = librosa.load(file_path, sr=22050, duration=30)
 
         if len(y) == 0:
             raise ValueError("Audio file is empty")
-
         return y, sr
 
     except Exception as e:
         print(f"Could not load {file_path}: {e}")
         return None, None
     
-    
+# TEMPO: determines where energy suddenly rises, then uses dynamic programming to find the most consistent beat    
 def extract_tempo(y, sr):
     tempo, beats = librosa.beat.beat_track(y=y, sr=sr)
     return float(np.atleast_1d(tempo)[0])
 
-
+# RMS ENERGY: root-mean-square amplitude per frame, averaged over time.
+# loudness/intensity.
 def extract_rms(y):
     rms = librosa.feature.rms(y=y)
     avg_rms = np.mean(rms)
     return float(avg_rms)
-    
-    
+
+# SPECTRAL CENTROID: the "centre of mass" of the frequency spectrum in each frame (Hz).
+# Higher = more high-frequency energy = brighter, sharper timbre. 
 def extract_spectral_centroid(y, sr):
     centroid = librosa.feature.spectral_centroid(y=y, sr=sr)
     avg_centroid = np.mean(centroid)
     return float(avg_centroid)
-
 
 def save_features_to_db():
     conn = sqlite3.connect(DB_PATH)
@@ -91,13 +88,14 @@ def save_features_to_db():
     conn.commit()
     conn.close() 
     
-    
+# CHROMA: the STFT energy folded into the 12 pitch classes (C, C#, ... B), regardless of octave.
+# not used in the main recommender.    
 def extract_chroma(y, sr):
     chroma = librosa.feature.chroma_stft(y=y, sr=sr)
     avg_chroma = np.mean(chroma, axis=1)
     return avg_chroma.tolist()
 
-
+# Min-max normalise each feature to [0,1] ACROSS THE COLLECTION.
 def normalize_features():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
