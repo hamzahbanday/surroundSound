@@ -3,7 +3,6 @@
 - load_tracks(): joins track_metadata.csv with the features in surroundsound.db
 - enrich(): adds metadata + acoustic features to a recommender result
 - explain(): plain-English reason a track was recommended
-- demo_recommend(): TEMPORARY stand-in until the real ranking is implemented
 """
 import html
 import math
@@ -91,20 +90,3 @@ def explain(profile, track):
             f"{_level(cent_n)} brightness of sound (spectral centroid)."
         )
     return " ".join(parts) or "No acoustic features are available for this track yet."
-
-
-def demo_recommend(profile, tracks, limit=5):
-    """TEMPORARY: rank tracks by closeness of (arousal, brightness) to
-    (tempo/loudness, spectral centroid). Replace with the real recommender."""
-    scored = []
-    for t in tracks.values():
-        vals = [t.get("tempo_norm"), t.get("rms_energy_norm"), t.get("spectral_centroid_norm")]
-        if not all(_ok(v) for v in vals):
-            continue
-        d_energy = profile["arousal"] - (vals[0] + vals[1]) / 2
-        d_bright = profile["brightness"] - vals[2]
-        score = 1 - math.sqrt((d_energy**2 + d_bright**2) / 2)
-        scored.append({"track_id": t["track_id"], "title": t["title"],
-                       "artist": t["artist"], "similarity_score": round(score, 3)})
-    scored.sort(key=lambda r: r["similarity_score"], reverse=True)
-    return scored[:limit]
