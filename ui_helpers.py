@@ -1,9 +1,5 @@
-"""Helpers for the Streamlit UI (Noor's Objective 1).
-
-- load_tracks(): joins track_metadata.csv with the features in surroundsound.db
-- enrich(): adds metadata + acoustic features to a recommender result
-- explain(): plain-English reason a track was recommended
-"""
+"""Helpers for the Streamlit UI (Noor's Objective 1)."""
+"""This file joins the CSV metadata to the SQLite audio features, and turns numbers into plain English"""
 import html
 import math
 import sqlite3
@@ -15,12 +11,11 @@ ROOT = Path(__file__).parent
 METADATA_CSV = ROOT / "data" / "metadata" / "track_metadata.csv"
 DB_PATH = ROOT / "surroundsound.db"
 
+#six acoustic columns pulled from the DB
 FEATURE_KEYS = [
     "tempo", "rms_energy", "spectral_centroid",
     "tempo_norm", "rms_energy_norm", "spectral_centroid_norm",
 ]
-PROFILE_KEYS = ["brightness", "warmth", "valence", "arousal"]
-
 
 def _ok(value):
     """True if value is a usable number."""
@@ -30,9 +25,9 @@ def _ok(value):
 def _level(value):
     return "low" if value < 0.34 else "moderate" if value < 0.67 else "high"
 
-
+#load_tracks(): joins track_metadata.csv with the features in surroundsound.db
 def load_tracks():
-    """Return {track_id: dict} combining CSV metadata and DB acoustic features."""
+    # Read human-readable metadata (one row per track) from the CSV.
     meta = pd.read_csv(METADATA_CSV)
 
     features = {}
@@ -40,13 +35,14 @@ def load_tracks():
         conn = sqlite3.connect(DB_PATH)
         try:
             for row in pd.read_sql("SELECT * FROM tracks", conn).to_dict("records"):
-                # DB filenames can contain HTML-escaped characters (e.g. &amp;)
+                # Read the audio features from SQLite into a dict keyed by FILENAME.
                 features[html.unescape(row["filename"])] = row
         finally:
             conn.close()
 
     tracks = {}
     for row in meta.to_dict("records"):
+        #For each CSV row, look up its features using the audio filename as the JOIN KEY.
         feats = features.get(Path(row["file_path"]).name, {})
         track = dict(row)
         for key in FEATURE_KEYS:
@@ -54,15 +50,14 @@ def load_tracks():
         tracks[int(row["track_id"])] = track
     return tracks
 
-
+#enrich(): adds metadata + acoustic features to a recommender result
+# looks up the full record by track_id and merges them so the UI has genre, file_path, licence, tempo, etc.
 def enrich(recommendation, tracks):
-    """Merge a recommender result with full metadata/features (result wins)."""
     base = tracks.get(recommendation.get("track_id"), {})
     return {**base, **{k: v for k, v in recommendation.items() if v is not None}}
 
-
+#explain(): plain-English reason a track was recommended
 def explain(profile, track):
-    """Plain-English explanation of why a track suits the photo."""
     if track.get("explanation"):  # use the recommender's own explanation if given
         return track["explanation"]
 
@@ -74,6 +69,7 @@ def explain(profile, track):
 
     parts = []
     if _ok(arousal) and _ok(tempo_n) and _ok(rms_n):
+        #Compares the photo's arousal to the track's energy (average of tempo_norm and rms_energy_norm
         energy_n = (tempo_n + rms_n) / 2
         parts.append(
             f"Your photo feels {_level(arousal)}-energy (arousal {arousal:.2f}); "
