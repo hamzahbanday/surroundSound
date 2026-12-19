@@ -5,7 +5,10 @@ chroma similarity to that song as an optional ranking factor. This tests
 playlist tonal similarity; it does not establish better image-music relevance.
 Run from the project root: python compare_chroma.py
 """
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, so project imports work from this subfolder
 import json
 import math
 import sqlite3
