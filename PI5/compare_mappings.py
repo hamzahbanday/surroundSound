@@ -4,7 +4,10 @@ Uses the same 45-song feature database and the same weighted-distance ranking.
 Only the image-to-audio mapping is changed. This measures changes in the
 rankings, not which mapping people prefer.
 """
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, so project imports work from this subfolder
 import math
 
 from ui_helpers import load_tracks
