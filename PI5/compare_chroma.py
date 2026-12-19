@@ -21,7 +21,7 @@ from image_analysis.analyzer import analyze_image
 from recommendation.recommender import recommend_songs
 from ui_helpers import load_tracks
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 CHROMA_WEIGHT = 0.25  # exploratory weight, not learned or user-validated
 
 
