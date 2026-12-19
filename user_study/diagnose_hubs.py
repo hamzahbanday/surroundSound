@@ -1,5 +1,9 @@
 # diagnose_hubs.py
 #this was created to determine which song(s) dominate and overpower the rest
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, so project imports work from this subfolder
 from collections import Counter
 from itertools import product
 from recommendation.recommender import recommend_songs
